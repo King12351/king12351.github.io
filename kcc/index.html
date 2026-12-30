@@ -2862,13 +2862,20 @@ if(isOwner){
   const empty=document.getElementById('hdEmpty'), crumb=document.getElementById('hdCrumb');
   const viewer=document.getElementById('hdViewer'), viewerImg=document.getElementById('hdViewerImage');
   if(!modal||!grid) return;
-  let current=ROOT, stack=[];
+  let current=ROOT, stack=[], currentImages=[], viewerIndex=-1;
   const esc=v=>String(v).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
   function showEmpty(msg){empty.textContent=msg;empty.style.display='block';grid.style.display='none';}
+  function showImage(index){
+    if(!currentImages.length) return;
+    viewerIndex=(index+currentImages.length)%currentImages.length;
+    const item=currentImages[viewerIndex];
+    viewerImg.src=item.download_url;viewerImg.alt=item.name;
+    viewer.setAttribute('aria-label',item.name+' ('+(viewerIndex+1)+' of '+currentImages.length+')');
+  }
   function render(items){
     grid.innerHTML=''; const dirs=items.filter(x=>x.type==='dir').sort((a,b)=>a.name.localeCompare(b.name));
-    const imgs=items.filter(x=>x.type==='file'&&/\.(png|jpe?g|webp|gif)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name));
-    [...dirs,...imgs].forEach(item=>{
+    currentImages=items.filter(x=>x.type==='file'&&/\.(png|jpe?g|webp|gif)$/i.test(x.name)).sort((a,b)=>a.name.localeCompare(b.name));
+    [...dirs,...currentImages].forEach(item=>{
       if(item.type==='dir'){
         const b=document.createElement('button');b.className='hd-folder';b.type='button';
         b.innerHTML='<span class="hd-folder-icon">📁</span><span>'+esc(item.name)+'</span>';
@@ -2877,7 +2884,7 @@ if(isOwner){
         const b=document.createElement('button');b.className='hd-photo';b.type='button';
         const img=document.createElement('img');img.loading='lazy';img.src=item.download_url;img.alt=item.name;
         const label=document.createElement('span');label.textContent=item.name;
-        b.append(img,label);b.addEventListener('click',()=>{viewerImg.src=item.download_url;viewer.classList.add('open');});grid.appendChild(b);
+        b.append(img,label);b.addEventListener('click',()=>{showImage(currentImages.indexOf(item));viewer.classList.add('open');});grid.appendChild(b);
       }
     });
     grid.style.display=grid.children.length?'grid':'none';
@@ -2900,7 +2907,13 @@ if(isOwner){
   document.getElementById('hdViewerClose').addEventListener('click',()=>viewer.classList.remove('open'));
   modal.addEventListener('click',e=>{if(e.target===modal)close();});
   viewer.addEventListener('click',e=>{if(e.target===viewer)viewer.classList.remove('open');});
-  document.addEventListener('keydown',e=>{if(e.key==='Escape'){close();viewer.classList.remove('open');}});
+  document.addEventListener('keydown',e=>{
+    if(viewer.classList.contains('open')){
+      if(e.key==='ArrowRight'){e.preventDefault();showImage(viewerIndex+1);}
+      else if(e.key==='ArrowLeft'){e.preventDefault();showImage(viewerIndex-1);}
+      else if(e.key==='Escape'){viewer.classList.remove('open');}
+    }else if(e.key==='Escape'){close();}
+  });
 })();
 </script>
 </body>
