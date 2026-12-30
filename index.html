@@ -781,7 +781,7 @@ const CONFIG = {
   },
 
   // Server tag shown next to your Discord name
-  clanTag: { text: "MWRP", icon: "https://cdn.discordapp.com/clan-badges/1195850586990575686/13221ea2aeb2a01636f7346339718daa.png" },
+  clanTag: null,
 
   // Optional view count number to show bottom-left ("" = hidden)
   views: "",
@@ -889,7 +889,7 @@ const STATUS_TEXT = {online:'online', idle:'idle', dnd:'do not disturb', offline
 let user = {...CONFIG.fallbackUser}, server = {...CONFIG.fallbackServer};
 function renderUser(){
   const u = user;
-  if(CONFIG.clanTag && CONFIG.clanTag.text){ const c=$('uClan'); c.style.display='inline-flex'; c.innerHTML=(CONFIG.clanTag.icon?`<img src="${CONFIG.clanTag.icon}" alt="">`:'')+CONFIG.clanTag.text; }
+  const clan = $('uClan'); clan.style.display = 'none'; clan.innerHTML = '';
   $('uAv').innerHTML = u.avatar ? `<img src="${u.avatar}" alt="">` : sigil(CONFIG.name[0].toUpperCase());
   $('uName').textContent = u.name;
   $('uDot').className = 'dot ' + u.status;
