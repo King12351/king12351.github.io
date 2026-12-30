@@ -729,7 +729,6 @@ body.decoEdit .deco.sel{outline:2px solid var(--accent)}
       <h1 id="name" aria-label="KING">KING</h1>
       <span class="orn" id="ornR"></span>
     </div>
-    <button class="home-designer-btn" id="homeDesignerOpen" type="button">⌂ <span>Home Designer</span></button>
     <span class="jp" id="jp"></span>
     <p class="bio"><span id="bioText"></span><span class="cur">&nbsp;</span></p>
 
@@ -902,6 +901,7 @@ function sigil(letter){
 $('name').textContent = CONFIG.name;
 $('foot').textContent = CONFIG.name;
 $('socials').innerHTML = '<span class="x" id="sx1"></span>' +
+  '<button class="home-designer-btn" id="homeDesignerOpen" type="button">⌂ <span>Home Designer</span></button>' +
   CONFIG.socials.filter(s=>s.url).map(s =>
     `<a class="soc" href="${s.url}" target="_blank" rel="noopener" aria-label="${s.label}">${svg(ICONS[s.type]||'')}<span class="tip">${s.label}</span></a>`
   ).join('') + '<span class="x" id="sx2"></span>';
