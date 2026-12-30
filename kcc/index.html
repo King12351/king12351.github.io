@@ -2131,7 +2131,7 @@ function applyCharMotion(ed){
 
 /* ---------- music player picture (per theme) ---------- */
 const EDIT_DIR = CONFIG.editDir || 'chars/edits/';
-function playerCoverHTML(){ const e = EDITS[themeKey] || {}; return `<img src="${asset(e.playerCover || 'assets/kcc-crown-drip.jpg')}" alt="">`; }
+function playerCoverHTML(){ const e = EDITS[themeKey] || {}; return `<img src="${asset(e.playerCover || 'assets/kcc-crown-drip.svg')}" alt="">`; }
 function refreshCover(){
   const c = $('pCover'); if(!c) return;
   const e = EDITS[themeKey] || {};
