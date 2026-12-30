@@ -762,7 +762,7 @@ const CONFIG = {
 
   // Your GitHub site (used by the hidden music uploader)
   github: { owner: "king12351", repo: "king12351.github.io", branch: "main" },
-  editDir: "assets/edits/",   // where pictures uploaded in the ✏️ editor go
+  editDir: "kcc/assets/edits/",   // where pictures uploaded in the ✏️ editor go
 
   characterSwapSeconds: 15,
   themes: {
@@ -2222,9 +2222,9 @@ document.addEventListener('visibilitychange', () => {
 });
 
 /* =====================================================================
-   site.json — songs + default theme saved by the hidden music panel
+   kcc/site.json — KCC songs + theme settings saved by the hidden music panel
    ===================================================================== */
-fetch('site.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
+fetch('kcc/site.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json() : null).then(d => {
   if(!d) return;
   siteSongs = d.songs || [];
   loadEdits(d); if(window._edSynced) window._edSynced(d);
@@ -2265,7 +2265,7 @@ const textB64 = str => btoa(unescape(encodeURIComponent(str)));
 const fileB64 = f => new Promise((res, rej) => { const fr = new FileReader(); fr.onload = () => res(fr.result.split(',')[1]); fr.onerror = rej; fr.readAsDataURL(f); });
 async function shaOf(path){ const r = await gh(`${path}?ref=${GH.branch}`); return r.status === 404 ? null : (await r.json()).sha; }
 async function getSite(){
-  const r = await gh(`site.json?ref=${GH.branch}`);
+  const r = await gh(`kcc/site.json?ref=${GH.branch}`);
   if(r.status === 404) return { data: { defaultTheme: '', songs: [] }, sha: null };
   const j = await r.json();
   return { data: JSON.parse(decodeURIComponent(escape(atob(j.content.replace(/\n/g,''))))), sha: j.sha };
@@ -2277,7 +2277,7 @@ function saveSite(change){
     for(let attempt = 1; ; attempt++){
       const { data, sha } = await getSite(); change(data);
       try{
-        await gh('site.json', { method:'PUT', body: JSON.stringify({ message:'Update site.json', content: textB64(JSON.stringify(data, null, 2)), branch: GH.branch, ...(sha ? {sha} : {}) }) });
+        await gh('kcc/site.json', { method:'PUT', body: JSON.stringify({ message:'Update site.json', content: textB64(JSON.stringify(data, null, 2)), branch: GH.branch, ...(sha ? {sha} : {}) }) });
         return data;
       }catch(err){
         if(attempt >= 4 || !/does not match|409|conflict/i.test(String(err.message))) throw err;
@@ -2331,7 +2331,7 @@ if(isOwner){
     const f = $('mpFile').files[0]; if(!f) return status('Pick a song file first.');
     if(needKey()) return;
     if(f.size > 40e6) return status('That file is over 40 MB — try a smaller mp3.');
-    const name = f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-'), path = `music/${name}`;
+    const name = f.name.toLowerCase().replace(/[^a-z0-9._-]+/g, '-'), path = `kcc/music/${name}`;
     const song = { title: $('mpTitle').value.trim() || f.name.replace(/\.[^.]+$/, ''), artist: $('mpArtist').value.trim(), src: path, themes: readChips($('mpThemes')) };
     try{
       $('mpUpload').disabled = true; status('Uploading… (big files take a bit)');
@@ -2598,7 +2598,7 @@ if(isOwner){
                : `<b>Reset</b><p>Undo every edit on "${esc(T.label)}" and go back to how it was built.</p><button class="wbtn danger" id="epReset">↺ Reset to original</button>`}
       ${hasMusic ? '' : `<hr><b>GitHub key</b><p>${getTok() ? 'Key saved on this device ✓' : 'Needed once per device to save. Same key as the main page (github.com → Settings → Developer settings → Fine-grained tokens, repo <b>iitstymfk.github.io</b>, Contents: Read and write).'}</p>
       <input type="password" id="epTok" placeholder="${getTok() ? 'key saved ✓' : 'github_pat_...'}"><div class="pair"><button class="wbtn go" id="epTokSave">Save key</button><button class="wbtn" id="epTokForget">Forget key</button></div>`}
-      <hr><p>Edits save to <code>site.json</code> on your GitHub. Pictures you upload go in <code>${EDIT_DIR}</code>.</p>`; },
+      <hr><p>Edits save to <code>kcc/site.json</code> on your GitHub. Pictures you upload go in <code>${EDIT_DIR}</code>.</p>`; },
   };
   function render(){
     document.querySelectorAll('#editPanel .epTabs button').forEach(b => b.classList.toggle('on', b.dataset.tab === tab));
