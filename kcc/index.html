@@ -2196,7 +2196,7 @@ let saved = null; try{ saved = localStorage.getItem('bioThemeKING'); }catch(e){}
 const savedRaw = saved;
 if(saved && !THEMES[saved]) saved = null;
 // your last pick on this device wins; everyone else gets the saved default (site.json) or CONFIG.theme
-applyTheme(/^\/kcc(?:\/|\/index\.html)?$/.test(location.pathname) ? 'kcc' : (saved || CONFIG.theme || Object.keys(THEMES)[0]));
+applyTheme(saved || CONFIG.theme || Object.keys(THEMES)[0]);
 function toast(msg, ms = 3200){ const t = $('toast'); t.textContent = msg; t.classList.add('on'); clearTimeout(toast.h); toast.h = setTimeout(() => t.classList.remove('on'), ms); }
 let saveTimer;
 function saveThemeForEveryone(key){
@@ -2230,8 +2230,11 @@ fetch('site.json?v=' + Date.now(), {cache:'no-store'}).then(r => r.ok ? r.json()
   loadEdits(d); if(window._edSynced) window._edSynced(d);
   if(isOwner && !saved && savedRaw && THEMES[savedRaw]) saved = savedRaw;
   rebuildPlaylist(); renderSongList();
+  // The dedicated KCC page applies its custom theme only after site.json has registered it.
+  const isKccPage = /^\/kcc(?:\/|\/index\.html)?$/.test(location.pathname);
+  if(isKccPage) applyTheme('kcc');
   // normal visitors always get the theme he saved for everyone; only #owner keeps its own last pick
-  if(d.defaultTheme && THEMES[d.defaultTheme] && (!isOwner || !saved)) applyTheme(d.defaultTheme);
+  else if(d.defaultTheme && THEMES[d.defaultTheme] && (!isOwner || !saved)) applyTheme(d.defaultTheme);
   else applyTheme(saved && THEMES[saved] ? saved : themeKey);   // re-apply so edits show
 }).catch(()=>{});
 
