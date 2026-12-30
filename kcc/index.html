@@ -831,10 +831,10 @@ const CONFIG = {
   // User ID: Discord > Settings > Advanced > Developer Mode, then right-click
   // yourself > Copy User ID. Join discord.gg/lanyard once; live updates use its WebSocket.
   discordUserId: "332710813632692225",
-  discordInvite: "twGTJjkYWJ",   // the code after discord.gg/
+  discordInvite: "Rrd8AGDvdn",   // Kings Car Club invite
   fallbackUser:   { name: "king1235111", status: "online", note: "currently doing nothing", custom: "currently doing nothing",
                     avatar: "https://cdn.discordapp.com/avatars/332710813632692225/103d4c6b73181ffdf77042ec47f29a54.webp?size=256" },
-  fallbackServer: { name: "Misfits", online: 0, members: 0 },
+  fallbackServer: { name: "Kings Car Club", online: 0, members: 0 },
   // The server card only shows once discordInvite is filled in.
 
   // ---- Social links (url "" hides it) ----
@@ -944,7 +944,7 @@ function renderServer(){
   // Discord returns approximate counts, so show 0 until the first successful refresh.
   document.querySelector('.counts').style.display = CONFIG.discordInvite ? '' : (s.members ? '' : 'none');
   const oi = (CONFIG.themes[themeKey]||{}).ornament;
-  $('sIcon').innerHTML = `<img src="assets/server-icon.png" alt="MISFITS crown logo">`;
+  $('sIcon').innerHTML = `<img src="assets/server-icon.png" alt="Kings Car Club server logo">`;
   const j = $('sJoin');
   if(CONFIG.discordInvite) j.href = 'https://discord.gg/' + CONFIG.discordInvite;
   else { j.removeAttribute('href'); j.style.opacity = .55; j.style.cursor = 'default'; }
