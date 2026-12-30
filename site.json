@@ -11,40 +11,6 @@
       ]
     }
   ],
-  "customThemes": {
-    "kcc": {
-      "base": "space",
-      "label": "KCC"
-    }
-  },
-  "themeEdits": {
-    "kcc": {
-      "label": "KCC",
-      "tab": "👑",
-      "accent": "#B000FF",
-      "accent2": "#E8C8FF",
-      "text": "#FFFFFF",
-      "muted": "#C9A6D8",
-      "card": "rgba(12,5,18,.78)",
-      "line": "rgba(176,0,255,.38)",
-      "icon": "#FFFFFF",
-      "title": "'Cinzel Decorative',serif",
-      "grad": "linear-gradient(90deg,#ffffff,#B000FF,#E8C8FF,#B000FF,#ffffff)",
-      "orn": "spark",
-      "anim": "a-sway",
-      "splash": "welcome to kings car club...",
-      "splashSub": "",
-      "subtitle": "KINGS CAR CLUB",
-      "bios": [
-        "LOYALTY • RESPECT • UNITY",
-        "KCC • KINGS CAR CLUB",
-        "MISFITS ON TOP"
-      ],
-      "sparks": [
-        "♛",
-        "✦",
-        "💜"
-      ]
-    }
-  }
+  "customThemes": {},
+  "themeEdits": {}
 }
