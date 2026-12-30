@@ -118,6 +118,9 @@ h1{font-family:"Creepster",Impact,"Arial Black",sans-serif;font-weight:900;font-
 /* ---------- socials ---------- */
 .socials{display:flex;justify-content:center;align-items:center;gap:12px;flex-wrap:wrap;margin-bottom:20px}
 .socials .x{width:18px;height:18px;display:inline-block}
+/* Bring the two crown ornaments closer around the Home Designer button. */
+#socials:has(#homeDesignerOpen){gap:6px}
+#socials:has(#homeDesignerOpen) .x{width:22px;height:22px;flex:0 0 22px}
 .socials .x svg{width:100%;height:100%}
 .soc{width:38px;height:38px;display:grid;place-items:center;position:relative;transition:transform .25s}
 .soc svg{width:30px;height:30px;fill:var(--icon);filter:drop-shadow(0 0 6px color-mix(in srgb,var(--accent) 60%,transparent))}
