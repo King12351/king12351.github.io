@@ -2131,16 +2131,14 @@ function applyCharMotion(ed){
 
 /* ---------- music player picture (per theme) ---------- */
 const EDIT_DIR = CONFIG.editDir || 'chars/edits/';
-function playerCoverHTML(){ const e = EDITS[themeKey] || {}; return `<img src="${asset(e.playerCover || 'assets/kcc-crown-drip.svg')}" alt="">`; }
+function playerCoverHTML(){ const e = EDITS[themeKey] || {}; return `<img src="/kcc/assets/kcc-crown-drip.svg" alt="KCC Crown Drip vinyl" onerror="this.onerror=null;this.src='/kcc/assets/kcc-crown-drip.svg'">`; }
 function refreshCover(){
   const c = $('pCover'); if(!c) return;
   const e = EDITS[themeKey] || {};
   c.dataset.shape = e.playerShape || ''; c.classList.toggle('nospin', e.playerSpin === false);
   const z = e.playerSize ? e.playerSize + 'px' : ''; c.style.width = c.style.height = z; c.style.flexBasis = z;
-  const s = (typeof songs !== 'undefined' && songs.length) ? songs[idx] : null;
-  if(s && s.cover){ c.classList.remove('themed'); c.innerHTML = `<img src="${asset(s.cover)}" alt="">`; return; }
-  const pc = playerCoverHTML(); if(pc){ c.classList.remove('themed'); c.innerHTML = pc; return; }
-  if(typeof setCover === 'function') setCover(s); else c.innerHTML = '♪';
+  c.classList.remove('themed');
+  c.innerHTML = playerCoverHTML();
 }
 async function shrinkImage(file, max, type){
   if(/gif/.test(file.type)) return file;
